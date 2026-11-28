@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Needed to reach the Kitsu API in RELEASE builds.
+         Debug and profile get it from their own manifests (for hot reload / DevTools). -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="myanime_1"
         android:name="${applicationName}"

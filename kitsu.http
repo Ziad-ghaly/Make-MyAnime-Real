@@ -251,3 +251,27 @@ Accept: application/vnd.api+json
 #   What would Anime.fromJson do with it?
 GET {{base}}/anime?filter[status]=upcoming&fields[anime]=slug,description,averageRating,posterImage
 Accept: application/vnd.api+json
+
+
+# ==================================================================
+#  PART 11: Requests the finished app sends
+# ==================================================================
+
+### 11.1 Home: 20 per page, only the fields the card shows
+GET {{base}}/anime?page[limit]=20&page[offset]=0&fields[anime]=canonicalTitle,slug,description,averageRating,episodeCount,posterImage
+Accept: application/vnd.api+json
+
+
+### 11.2 Upcoming with fallbacks (averageRating / episodeCount can be null)
+GET {{base}}/anime?filter[status]=upcoming&page[limit]=20&fields[anime]=canonicalTitle,description,averageRating,episodeCount,posterImage
+Accept: application/vnd.api+json
+
+
+### 11.3 Search with no results: meta.count is 0
+GET {{base}}/anime?filter[text]=zzqqxxnothing&fields[anime]=canonicalTitle
+Accept: application/vnd.api+json
+
+
+### 11.4 All favourites in ONE request
+GET {{base}}/anime?filter[id]=1,5,11&page[limit]=20&fields[anime]=canonicalTitle,averageRating,posterImage
+Accept: application/vnd.api+json
