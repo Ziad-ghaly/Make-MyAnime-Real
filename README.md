@@ -17,6 +17,8 @@ Packages: `dio`, `go_router`, `shared_preferences` (no state management package)
 |---|---|---|
 | ![No results](docs/screenshots/search_empty.png) | ![Favourites](docs/screenshots/favourites.png) | ![Offline](docs/screenshots/offline.png) |
 
+Screen recording: [docs/demo.mp4](docs/demo.mp4) (no internet + Retry, upcoming fallbacks, empty search, two accounts with different favourites).
+
 ## Project structure
 
 ```
